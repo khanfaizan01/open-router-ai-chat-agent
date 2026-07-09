@@ -41,7 +41,9 @@ The API key stays on the server. The browser never sees it.
 
 ## Documentation
 
-See [docs/HY3-AGENT-PLAN.md](docs/HY3-AGENT-PLAN.md) for the full plan, capabilities, and implementation chunks.
+- [docs/ONBOARDING.md](docs/ONBOARDING.md) — set up the project and learn how to extend it (start here as a new dev)
+- [docs/HY3-AGENT-PLAN.md](docs/HY3-AGENT-PLAN.md) — the full plan, capabilities, and implementation chunks
+- [WORKSPACE.md](WORKSPACE.md) — architecture, data models, configuration, and security
 
 ## API Endpoints
 
@@ -51,7 +53,9 @@ See [docs/HY3-AGENT-PLAN.md](docs/HY3-AGENT-PLAN.md) for the full plan, capabili
 | POST | `/api/chat` | Non-streaming chat |
 | POST | `/api/chat/stream` | Streaming chat (SSE) |
 | POST | `/api/sessions` | Create new session |
+| GET | `/api/sessions` | List all sessions |
 | GET | `/api/sessions/{id}` | Get session messages |
+| DELETE | `/api/sessions/{id}` | Delete a session |
 
 ## Environment Variables
 

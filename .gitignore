@@ -3,6 +3,9 @@
 backend/.env
 *.env.local
 
+# Local Claude Code settings (may contain secrets like API keys)
+.claude/settings.local.json
+
 # Python
 __pycache__/
 *.py[cod]
