@@ -4,6 +4,21 @@ Guidance for Claude Code when working in this repo. Keep commands and file paths
 verified against the actual code — the human-facing onboarding guide is
 [`docs/ONBOARDING.md`](docs/ONBOARDING.md).
 
+## AI-assisted workflow
+
+This repo ships a configured Claude Code setup — see [`.claude/README.md`](.claude/README.md)
+for the full description. In short:
+- **Permissions**: file reads/edits, read-only git, and running the app/tests are
+  auto-approved. Mutating git, dependency installs, and deletions ask first. Secret
+  files (`.env`, `.claude/settings.local.json`) are denied. **Never create commits** —
+  prepare changes and leave committing to the user.
+- **Hooks**: `protect-secrets.py` (blocks secret files), `format-on-edit.py`
+  (formats edits if ruff/prettier are installed), `stop-reminder.sh` (pre-commit
+  checklist).
+- **Sub-agents**: `backend-dev`, `frontend-dev`, `code-reviewer`, `docs-maintainer`.
+- **Commands**: `/run-dev` (start servers), `/sync-docs` (reconcile docs with code).
+- After changing routes, env vars, models, or structure, run `/sync-docs`.
+
 ## Project at a glance
 
 A private ChatGPT-style chat app: an **Angular** frontend talks to a **Python FastAPI**
